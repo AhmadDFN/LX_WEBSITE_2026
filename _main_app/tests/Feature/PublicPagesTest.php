@@ -36,7 +36,10 @@ class PublicPagesTest extends TestCase
             ->assertSee('IronFist`lx', false)
             ->assertSee('Ravenix`lx', false)
             ->assertSee('iRzell`lx', false)
-            ->assertSee('/images/Pengurus/Iron Fist.png', false)
+            ->assertDontSee('iRzelll`lx', false)
+            ->assertSee('/images/Pengurus/Iron Fist.webp', false)
+            ->assertSee('loading="lazy"', false)
+            ->assertSee('object-top', false)
             ->assertSee('ELITE E-SPORT', false)
             ->assertSee('TBX', false)
             ->assertDontSee('LX ROSTER', false);

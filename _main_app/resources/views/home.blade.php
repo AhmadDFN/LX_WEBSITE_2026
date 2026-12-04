@@ -5,7 +5,7 @@
 @section('content')
 <style>
     html { scroll-behavior: smooth; }
-    .reveal { opacity: 0; transform: translateY(40px); transition: opacity .7s cubic-bezier(.23,1,.32,1), transform .7s cubic-bezier(.23,1,.32,1); }
+    .reveal { opacity: 0; transform: translate3d(0, 24px, 0); transition: opacity .45s ease-out, transform .45s cubic-bezier(.2,.7,.2,1); }
     .reveal.is-visible { opacity: 1; transform: translateY(0); }
     @media (prefers-reduced-motion: reduce) {
         .reveal { opacity: 1; transform: none; transition: none; }
@@ -15,7 +15,7 @@
 <div class="min-h-screen bg-[#020612] text-white font-sans overflow-x-hidden">
 
     <!-- HERO SECTION -->
-    <section class="relative min-h-screen flex items-center pt-28 md:pt-20 px-6 md:px-12">
+    <section class="relative min-h-[100svh] flex items-center pt-32 md:pt-20 px-6 md:px-12">
         <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
             <div
                 class="absolute top-0 left-[-5%] w-[55%] h-full bg-gradient-to-br from-blue-950/40 to-transparent transform skew-x-[-12deg] border-r border-blue-500/10"
@@ -26,22 +26,24 @@
         </div>
 
         <div class="container mx-auto flex flex-col md:flex-row items-center relative z-10 w-full">
-            <div class="w-full md:w-1/2 flex justify-center items-center relative h-[40vh] md:h-[80vh]">
+            <div class="w-full md:w-1/2 flex justify-center items-center relative h-[36vh] min-h-[220px] md:h-[80vh]">
                 <img
                     src="{{ asset('images/logo-lx.png') }}"
                     alt="LX Logo Background"
                     class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[90%] opacity-10 blur-[8px] z-0 pointer-events-none select-none"
                 />
-                <div class="z-10 lx-logo-breathe" id="lx-logo-reveal">
+                <div class="z-10 reveal" id="lx-logo-reveal">
+                    <div class="lx-logo-breathe">
                     <img
                         src="{{ asset('images/logo-lx.png') }}"
                         alt="LX Main Visual"
                         class="max-h-[400px] md:max-h-[600px] object-contain drop-shadow-[0_0_50px_rgba(6,182,212,0.3)]"
                     />
+                    </div>
                 </div>
             </div>
 
-            <div class="w-full md:w-1/2 flex flex-col items-start space-y-6 md:space-y-8 mt-8 md:mt-0">
+            <div class="w-full md:w-1/2 flex flex-col items-start space-y-6 md:space-y-8 mt-8 md:mt-0 reveal">
                 <div class="space-y-3">
                     <h2 class="text-cyan-400 font-mono tracking-[0.5em] text-xs md:text-sm uppercase">
                         DELTA FORCE <span aria-hidden="true">&bull;</span> LUXURY ELITE
@@ -82,18 +84,18 @@
 
     <!-- PENGURUS SECTION -->
     @php
-        $leader = ['nick' => 'IronFist`lx', 'role' => 'Leader', 'div' => 'COMMAND', 'img' => '/images/Pengurus/Iron Fist.png'];
+        $leader = ['nick' => 'IronFist`lx', 'role' => 'Leader', 'div' => 'COMMAND', 'img' => '/images/Pengurus/Iron Fist.webp'];
         $management = [
-            ['nick' => 'Ravenix`lx',   'role' => 'Social Media',        'div' => 'DIV SOCMED',            'img' => '/images/Pengurus/Ravenix.png'],
-            ['nick' => 'Lylith`lx',    'role' => 'Social Media',        'div' => 'DIV SOCMED',            'img' => '/images/Pengurus/Lylith.png'],
-            ['nick' => 'Cha`lx',       'role' => 'Social Media',        'div' => 'DIV SOCMED',            'img' => '/images/Pengurus/Cha.png'],
-            ['nick' => 'Rimuru`lx',    'role' => 'Recruitment',         'div' => 'DIV RECRUITMENT',       'img' => '/images/Pengurus/Rimuru.png'],
-            ['nick' => 'Xua`lx',       'role' => 'Recruitment',         'div' => 'DIV RECRUITMENT',       'img' => '/images/Pengurus/Xua.png'],
-            ['nick' => 'iRzell`lx',    'role' => 'Public Relation',     'div' => 'DIV PUBLIC RELATION',   'img' => '/images/Pengurus/iRzell.png'],
-            ['nick' => 'Tuff`lx',      'role' => 'Public Relation',     'div' => 'DIV PUBLIC RELATION',   'img' => '/images/Pengurus/Tuff.png'],
-            ['nick' => 'Kesi`lx',      'role' => 'Ladies Management',   'div' => 'DIV LADIES',            'img' => '/images/Pengurus/Kesi.png'],
-            ['nick' => 'ASBAK`lx',     'role' => 'Operation Management','div' => 'DIV OPERATION',         'img' => '/images/Pengurus/Asbak.png'],
-            ['nick' => 'Asa`lx',       'role' => 'Penasihat',           'div' => 'ADVISORY',              'img' => '/images/Pengurus/Asa.png'],
+            ['nick' => 'Ravenix`lx',   'role' => 'Social Media',        'div' => 'DIV SOCMED',            'img' => '/images/Pengurus/Ravenix.webp'],
+            ['nick' => 'Lylith`lx',    'role' => 'Social Media',        'div' => 'DIV SOCMED',            'img' => '/images/Pengurus/Lylith.webp'],
+            ['nick' => 'Cha`lx',       'role' => 'Social Media',        'div' => 'DIV SOCMED',            'img' => '/images/Pengurus/Cha.webp'],
+            ['nick' => 'Rimuru`lx',    'role' => 'Recruitment',         'div' => 'DIV RECRUITMENT',       'img' => '/images/Pengurus/Rimuru.webp'],
+            ['nick' => 'Xua`lx',       'role' => 'Recruitment',         'div' => 'DIV RECRUITMENT',       'img' => '/images/Pengurus/Xua.webp'],
+            ['nick' => 'iRzell`lx',    'role' => 'Public Relation',     'div' => 'DIV PUBLIC RELATION',   'img' => '/images/Pengurus/iRzell.webp'],
+            ['nick' => 'Tuff`lx',      'role' => 'Public Relation',     'div' => 'DIV PUBLIC RELATION',   'img' => '/images/Pengurus/Tuff.webp'],
+            ['nick' => 'Kesi`lx',      'role' => 'Ladies Management',   'div' => 'DIV LADIES',            'img' => '/images/Pengurus/Kesi.webp'],
+            ['nick' => 'ASBAK`lx',     'role' => 'Operation Management','div' => 'DIV OPERATION',         'img' => '/images/Pengurus/Asbak.webp'],
+            ['nick' => 'Asa`lx',       'role' => 'Penasihat',           'div' => 'ADVISORY',              'img' => '/images/Pengurus/Asa.webp'],
         ];
     @endphp
 
@@ -120,7 +122,7 @@
                         <img
                             src="{{ asset($leader['img']) }}"
                             alt="{{ $leader['nick'] }}"
-                            class="w-full h-full object-cover object-top grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
+                            class="w-full h-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02]" loading="lazy" decoding="async"
                         />
                         <div class="absolute inset-0 bg-gradient-to-t from-[#020612] via-[#020612]/20 to-transparent opacity-95"></div>
                         <div class="absolute top-4 right-4">
@@ -145,13 +147,13 @@
         <!-- REST OF MANAGEMENT -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             @foreach ($management as $i => $member)
-                <div class="reveal" style="transition-delay: {{ $i * 0.08 }}s;">
+                <div class="reveal">
                     <div class="group relative bg-white/5 border border-white/10 rounded-2xl overflow-hidden transition-all duration-500 hover:border-cyan-400/50 hover:shadow-[0_0_40px_rgba(6,182,212,0.15)]">
                         <div class="relative overflow-hidden aspect-[4/5]">
                             <img
                                 src="{{ asset($member['img']) }}"
                                 alt="{{ $member['nick'] }}"
-                                class="w-full h-full object-cover object-top grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
+                                class="w-full h-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02]" loading="lazy" decoding="async"
                             />
                             <div class="absolute inset-0 bg-gradient-to-t from-[#020612] via-[#020612]/20 to-transparent opacity-95"></div>
                             <div class="absolute top-4 right-4">
@@ -256,7 +258,7 @@
                 observer.unobserve(entry.target);
             }
         });
-    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    }, { threshold: 0.05, rootMargin: '0px 0px -24px 0px' });
 
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 })();
