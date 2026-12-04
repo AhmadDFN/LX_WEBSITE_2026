@@ -25,7 +25,21 @@ class PublicPagesTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('LUXURY');
         $response->assertSee('ELITE');
-        $response->assertSee('LX Warfare Battalion');
+        $response->assertSee('PENGURUS');
+    }
+
+    public function test_home_landing_shows_management_partnership_and_phase_zero_sections(): void
+    {
+        $this->get('/')
+            ->assertStatus(200)
+            ->assertSee('PENGURUS', false)
+            ->assertSee('IronFist`lx', false)
+            ->assertSee('Ravenix`lx', false)
+            ->assertSee('iRzelll`lx', false)
+            ->assertSee('/images/Pengurus/Iron Fist.png', false)
+            ->assertSee('ELITE E-SPORT', false)
+            ->assertSee('TBX', false)
+            ->assertDontSee('LX ROSTER', false);
     }
 
     public function test_home_page_renders_intro_overlay_and_accessible_skip_control(): void
