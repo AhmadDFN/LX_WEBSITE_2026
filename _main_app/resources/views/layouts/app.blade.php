@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark {{ request()->routeIs('home') ? 'lx-intro-pending' : '' }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -70,56 +70,57 @@
             }
         }
 
-        /* Gold particle reveal hanya untuk logo utama hero. */
-        .lx-particle-reveal {
-            position: relative;
-            isolation: isolate;
-            animation: lx-logo-reveal 1.25s cubic-bezier(.16, 1, .3, 1) both;
+        @if (request()->routeIs('home'))
+        .lx-intro-pending body { overflow: hidden; }
+        #lx-intro { display: none; }
+        .lx-intro-pending #lx-intro { display: grid; }
+        .lx-intro-pending .lx-intro-destination { visibility: hidden; }
+        .lx-intro-pending #lx-intro.is-handing-off .lx-intro-destination { visibility: visible; transition: visibility 0s; }
+        #lx-intro {
+            position: fixed; inset: 0; z-index: 100; place-items: center;
+            overflow: hidden; background: #020203; opacity: 1;
+            transition: opacity .35s ease-out, visibility .35s;
         }
-
-        .lx-particle-reveal::before,
-        .lx-particle-reveal::after {
-            content: "";
-            position: absolute;
-            inset: 8%;
-            z-index: -1;
-            pointer-events: none;
-            background-image:
-                radial-gradient(circle, #fff1bb 0 1px, transparent 1.8px),
-                radial-gradient(circle, #c9a24b 0 1.4px, transparent 2px),
+        #lx-intro.is-leaving { opacity: 0; visibility: hidden; pointer-events: none; }
+        #lx-intro-mark {
+            position: absolute; left: 50%; top: 50%; width: min(78vw, 600px);
+            transform: translate(-50%, -50%); transform-origin: center;
+            will-change: transform, opacity; filter: drop-shadow(0 0 30px #c9a24b66);
+        }
+        #lx-intro-mark img { display: block; width: 100%; height: auto; }
+        .lx-intro-pending main, .lx-intro-pending footer { visibility: hidden; }
+        #lx-intro::after {
+            content: ""; position: absolute; inset: 0; pointer-events: none;
+            background: radial-gradient(ellipse at center, transparent 30%, rgba(0, 0, 0, .75) 100%);
+        }
+        #lx-intro-mark::after {
+            content: ""; position: absolute; inset: 0; pointer-events: none;
+            background-image: radial-gradient(circle, #fff1bb 0 1px, transparent 1.8px),
+                radial-gradient(circle, #c9a24b 0 1.3px, transparent 2px),
                 radial-gradient(circle, #f6e3a8 0 1px, transparent 1.8px);
-            background-size: 37px 41px, 53px 47px, 67px 59px;
-            background-position: 0 0, 18px 23px, 39px 11px;
-            opacity: 0;
-            -webkit-mask: var(--lx-logo-mask) center / contain no-repeat;
-            mask: var(--lx-logo-mask) center / contain no-repeat;
-            animation: lx-particles-gather 1.4s cubic-bezier(.16, 1, .3, 1) both;
+            background-size: 23px 27px, 37px 31px, 47px 43px;
+            -webkit-mask: url('{{ asset('images/logo-lx.png') }}') center / contain no-repeat;
+            mask: url('{{ asset('images/logo-lx.png') }}') center / contain no-repeat;
+            animation: lx-intro-sparkle 1.2s ease-out both;
         }
-
-        .lx-particle-reveal::after {
-            filter: blur(4px);
-            transform: scale(1.08);
-            animation-delay: .08s;
-        }
-
-        @keyframes lx-logo-reveal {
-            0% { opacity: 0; filter: brightness(2.2) blur(8px); transform: scale(.9); }
-            68% { opacity: 1; filter: brightness(1.5) blur(0); transform: scale(1.025); }
-            100% { opacity: 1; filter: none; transform: scale(1); }
-        }
-
-        @keyframes lx-particles-gather {
-            0% { opacity: 0; background-position: 0 30px, 18px -25px, 39px 22px; }
-            24% { opacity: .95; }
-            72% { opacity: .7; background-position: 18px 0, 3px 4px, 21px 8px; }
+        @keyframes lx-intro-sparkle {
+            0% { opacity: 0; background-position: 0 36px, 18px -28px, 39px 22px; }
+            35% { opacity: 1; }
             100% { opacity: 0; background-position: 18px 0, 3px 4px, 21px 8px; }
         }
-
-        @media (prefers-reduced-motion: reduce) {
-            .lx-particle-reveal { animation: none; filter: none; transform: none; }
-            .lx-particle-reveal::before,
-            .lx-particle-reveal::after { display: none; animation: none; }
+        #lx-intro-skip {
+            position: absolute; right: max(1.5rem, env(safe-area-inset-right));
+            bottom: max(1.5rem, env(safe-area-inset-bottom));
+            border: 1px solid #c9a24b80; border-radius: 999px; padding: .65rem 1rem;
+            color: #f6e3a8; background: transparent; font: inherit;
+            font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; cursor: pointer;
         }
+        #lx-intro-skip:focus-visible { outline: 2px solid #f6e3a8; outline-offset: 3px; }
+        @media (prefers-reduced-motion: reduce) {
+            .lx-intro-pending body { overflow: auto; }
+            #lx-intro, #lx-intro-mark, #lx-intro-mark::after { animation: none !important; transition: none !important; }
+        }
+        @endif
 
         @keyframes fadeInUp {
             from {
@@ -142,7 +143,8 @@
             <img
                 src="{{ asset('images/logo-lx.png') }}"
                 alt="Logo Luxury Elite"
-                class="h-16 md:h-20 w-auto object-contain transition-transform duration-500 group-hover:scale-110"
+                class="lx-intro-destination h-16 md:h-20 w-auto object-contain transition-transform duration-500 group-hover:scale-110"
+                id="lx-navbar-logo"
             />
             <span class="text-lg md:text-xl font-light tracking-[0.3em] text-gray-200 hidden lg:block -ml-2">
                 LUXURY <span class="font-bold text-yellow-500">ELITE</span>
@@ -260,6 +262,61 @@
             @endauth
         </div>
     </nav>
+
+    @if (request()->routeIs('home'))
+    <div id="lx-intro" role="dialog" aria-modal="true" aria-label="Luxury Elite introduction">
+        <div id="lx-intro-mark" aria-hidden="true">
+            <img src="{{ asset('images/logo-lx.png') }}" alt="">
+        </div>
+        <button id="lx-intro-skip" type="button" aria-label="Skip intro animation">Skip intro</button>
+    </div>
+    <script>
+        (() => {
+            const root = document.documentElement;
+            const overlay = document.getElementById('lx-intro');
+            const mark = document.getElementById('lx-intro-mark');
+            const skip = document.getElementById('lx-intro-skip');
+            const logo = document.getElementById('lx-navbar-logo');
+            const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let finished = false;
+            const finish = () => {
+                if (finished) return;
+                finished = true;
+                root.classList.remove('lx-intro-pending');
+                overlay.classList.add('is-leaving');
+                try { sessionStorage.setItem('lx-intro-seen', '1'); } catch {}
+                setTimeout(() => overlay.remove(), 400);
+            };
+            let seen = false;
+            try { seen = sessionStorage.getItem('lx-intro-seen') === '1'; } catch {}
+            if (seen || reduce || !logo) { finish(); return; }
+            skip.addEventListener('click', finish, { once: true });
+            skip.focus({ preventScroll: true });
+            const handoff = () => {
+                if (finished) return;
+                const from = mark.getBoundingClientRect();
+                const to = logo.getBoundingClientRect();
+                const dx = to.left + to.width / 2 - (from.left + from.width / 2);
+                const dy = to.top + to.height / 2 - (from.top + from.height / 2);
+                const scale = Math.min(to.width / from.width, to.height / from.height);
+                const anchorX = from.width / 2;
+                const anchorY = from.height / 2;
+                mark.style.transformOrigin = `${anchorX}px ${anchorY}px`;
+                overlay.classList.add('is-handing-off');
+                mark.animate([
+                    { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
+                    { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(${scale})`, opacity: .92 }
+                ], { duration: 850, easing: 'cubic-bezier(.23, 1, .32, 1)', fill: 'forwards' });
+                setTimeout(finish, 850);
+            };
+            setTimeout(() => {
+                if (finished) return;
+                if (document.fonts?.ready) document.fonts.ready.then(handoff, handoff);
+                else handoff();
+            }, 1300);
+        })();
+    </script>
+    @endif
 
     <!-- FLASH MESSAGES -->
     @if(session('status'))

@@ -1,11 +1,11 @@
-# LX Hero Logo Gold Particle Reveal
+# LX Particle Intro to Navbar Handoff
 
-**Goal:** Apply a one-time gold particle-inspired reveal to the main homepage LX logo.
+**Goal:** Turn the attached gold-particle logo reveal into a one-time full-screen intro that resolves into the LX navbar logo.
 
-**Implementation:** The approved HTML reference was distilled into a CSS-only reveal using masked gold particle textures and a brief logo opacity/brightness/scale entrance. No entry gate, audio, replay controls, canvas loop, or continuously moving bokeh was added. The static blurred background logo, navbar logo, footer logo, and non-home pages remain unchanged. `prefers-reduced-motion` disables the reveal and leaves the logo visible.
+**Implementation:** Homepage-only overlay reuses `images/logo-lx.png`, reveals a masked gold-particle shimmer, then animates the same mark toward the measured navbar logo position. The navbar target appears as the handoff completes. A focused, keyboard-accessible Skip intro button dismisses the overlay; `prefers-reduced-motion` bypasses it. `sessionStorage` prevents replay in the same tab. No audio, gate, looping particles, or dependencies. The prior hero-only reveal was removed; footer, background hero mark, and non-home pages remain unchanged.
 
-**Files:** `_main_app/resources/views/home.blade.php` and `_main_app/resources/views/layouts/app.blade.php`.
+**Files:** `_main_app/resources/views/layouts/app.blade.php`, `_main_app/resources/views/home.blade.php`, `_main_app/tests/Feature/PublicPagesTest.php`.
 
-**Verification:** Both Blade files pass `php -l`; scoped `git diff --check` passes. Full `php artisan test`: 17 tests, 14 passed, 3 failed on existing content/access assertions (home expects “LX Warfare Battalion”; management and matches page assertions also mismatch rendered content). A browser-tool check timed out; local HTTP returned 500, so visual render is not verified. No dependency added.
+**Verification:** Focused feature test passes (1 test, 6 assertions). Both Blade files pass `php -l`. Full PHPUnit suite: 18 tests, 15 pass, 3 fail in pre-existing content/access assertions (`AuthAndRbacTest::test_staff_roles_can_access_management_sector`, `PublicPagesTest::test_home_page_returns_successful_response`, and `PublicPagesTest::test_matches_page_returns_successful_response`). Browser check confirms accessible skip, session completion, reduced-motion bypass, and a 390×844 mobile layout ending with the navbar logo visible. Browser harness desktop viewport is 762×428; actual device/browser coverage remains unverified. No dependency added.
 
 **Status:** Implemented on `main`; deployment not performed.

@@ -28,6 +28,19 @@ class PublicPagesTest extends TestCase
         $response->assertSee('LX Warfare Battalion');
     }
 
+    public function test_home_page_renders_intro_overlay_and_accessible_skip_control(): void
+    {
+        $this->get('/')
+            ->assertStatus(200)
+            ->assertSee('id="lx-intro"', false)
+            ->assertSee('id="lx-intro-skip"', false)
+            ->assertSee('aria-label="Skip intro animation"', false);
+
+        $this->get('/roster')
+            ->assertStatus(200)
+            ->assertDontSee('id="lx-intro"', false);
+    }
+
     public function test_roster_page_returns_all_modes_and_warfare_hierarchy(): void
     {
         $response = $this->get('/roster');

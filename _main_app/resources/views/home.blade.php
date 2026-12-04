@@ -23,7 +23,7 @@
                     alt="LX Logo Background"
                     class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[90%] opacity-10 blur-[8px] z-0 pointer-events-none select-none"
                 />
-                <div class="lx-particle-reveal z-10" id="lx-logo-reveal" style="--lx-logo-mask: url('{{ asset('images/logo-lx.png') }}')">
+                <div class="z-10" id="lx-logo-reveal">
                     <img
                         src="{{ asset('images/logo-lx.png') }}"
                         alt="LX Main Visual"
