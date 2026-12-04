@@ -40,7 +40,7 @@ Kategori kompetitif yang ada: **Detonation**, **Operation**, dan **Warfare**. Ko
 - Admin menyiapkan akun member saat diperlukan; roster import tidak otomatis membuat akun. Detail login tanpa email dan provisioning credential yang aman **belum diputuskan**. Jangan masukkan password ke chat, spreadsheet roster, atau file yang dibagikan.
 
 ### Publik vs akses scrim
-- **Roster publik:** siapa pun boleh melihat roster sesuai persetujuan publikasi; tampilkan nickname/IGN dan foto hanya jika user/anggota menyetujui. Jangan tampilkan detail pribadi atau kontak.
+- **Roster publik:** semua anggota 21+. Nama/IGN dan foto dapat ditampilkan setelah persetujuan publikasi yang jelas dan spesifik. Jangan tampilkan kontak pribadi.
 - **Jadwal scrim/availability publik:** pengunjung tanpa login boleh melihat jadwal yang cukup untuk mengetahui tanggal LX tersedia, supaya tim lain dapat menilai kapan bisa mengajak scrim.
 - **Detail internal scrim:** hanya pengurus dan pemain competitive yang bersangkutan. Jangan bocorkan kredensial room, catatan internal, lineup privat, atau informasi sensitif ke publik.
 - Scrim boleh berisi **competitive dan trial**, termasuk lineup campuran; jangan membatasi scrim hanya kepada competitive.
@@ -50,16 +50,28 @@ Kategori kompetitif yang ada: **Detonation**, **Operation**, dan **Warfare**. Ko
 - Matriks akses casual/trial lainnya perlu ditanyakan sebelum fase terkait.
 
 ### Struktur divisi (kebutuhan kompetisi yang disampaikan)
+- Game yang saat ini dikelola: **Delta Force**. Kategori mode kompetitifnya Warfare, Detonation, dan Operation/OPS.
+- Satu pemain hanya boleh menjadi anggota **satu team dalam divisi/mode yang sama** pada satu waktu; pemain boleh masuk team di divisi/mode lain.
+- Data kompetitif melekat ke penempatan pemain pada divisi/team, bukan menjadi satu status global pemain: tiap penempatan memiliki status utama/cadangan.
+- Khusus Warfare, penempatan juga dapat memuat squad WF sesuai struktur yang akan dikunci pada fase Warfare.
 - **Detonation:** 7 pemain — 5 inti + 2 cadangan.
 - **Operation:** 4 pemain — 3 inti + 1 cadangan.
 - **Warfare:** roster 25 pemain — 20 inti + 5 cadangan.
 - Setiap divisi boleh memiliki lebih dari satu team.
 - Detail **Warfare** ditunda: satu fraksi terdiri dari 25 pemain; dibagi ke lima team dengan empat pemain tiap team (20 inti), dan lima cadangan dapat masuk team mana pun. User menyebut transfer/swap antar-team, termasuk pemindahan seluruh empat anggota Team 1 ke Team 4. Perlu klarifikasi model yang tepat sebelum fitur itu dibangun.
 
-### Excel roster
-- Import Excel hanya untuk **player roster** pada tahap awal, bukan jadwal atau hasil match.
-- Tersedia juga input pemain satu per satu melalui admin.
-- Excel template harus mengikuti format roster LX yang akan dilengkapi user; jangan finalisasi kolom sebelum menerima datanya.
+### Data roster dan Excel
+- Data profil yang disampaikan user: provinsi dan kota (tanpa alamat lengkap), role utama dan satu atau lebih role sekunder Delta Force.
+- UID disimpan sebagai ID akun yang terikat ke game, bukan kolom global pada profil; saat ini UID Delta Force, game lain dapat memiliki ID sendiri.
+- Pilihan role Delta Force: **Assault, Engineer, Medic, Recon**. Tetapkan satu role utama; role sekunder dapat lebih dari satu.
+- Profil juga menyimpan penanda Vehicle User dan spesialisasi kendaraan bila penanda aktif.
+- Daftar spesialisasi kendaraan Delta Force: Lav G, Lav AA, FSV, MBT, LT, Amfiby, Assault Boat, Jet, Helicopter. Pemain dapat memilih lebih dari satu.
+- Status anggota umum: Aktif/Nonaktif (Nonaktif berarti sudah keluar dari LX); berbeda dari status kompetitif.
+- Status kompetitif: On/Off. Jika On, pemain dapat memilih satu atau lebih divisi Deto, WF, OPS.
+- Penempatan kompetitif menyimpan divisi, team, status roster utama/cadangan, serta squad khusus untuk Warfare. Dalam divisi yang sama, satu pemain hanya boleh ada di satu team; lintas divisi diperbolehkan.
+- Roster publik menampilkan IGN/nama dan foto; UID, lokasi dan data operasional tetap internal. Jabatan hanya untuk pengurus di Management.
+- Import Excel hanya untuk **player roster** pada tahap awal, bukan jadwal atau hasil match. Tersedia juga input pemain satu per satu melalui admin.
+- Excel template harus mengikuti format roster LX yang akan dilengkapi user; jangan finalisasi kolom sebelum opsi role dan format data dikonfirmasi.
 - Import hanya membuat data `player_profiles`; akun login dibuat terpisah oleh admin.
 - Pola import: **all-or-nothing**, preview/validasi dahulu, simpan hanya jika semua baris valid.
 - Jika IGN/UID duplikat terhadap database atau antarbaris, tolak seluruh batch dan laporkan baris/alasannya; jangan menimpa data existing secara diam-diam.
@@ -98,14 +110,16 @@ Kategori kompetitif yang ada: **Detonation**, **Operation**, dan **Warfare**. Ko
 ### Phase 1 — Pendataan roster minimal (login member masih usulan untuk ditunda)
 **Tujuan:** staff dapat menyimpan dan merawat data roster. Rekomendasi: jangan dulu membuat akun login massal; akun member dan dashboard dikerjakan setelah pendataan berjalan. Ini usulan AI, belum diputuskan user.
 - [ ] Terima dan konfirmasi format data roster lengkap dari user sebelum menetapkan template Excel atau form.
-- [ ] Rancang model hubungan pemain, divisi, team, starter/cadangan mengikuti data final. Pastikan satu pemain dapat ada dalam lebih dari satu squad/divisi hanya jika user menghendaki.
+- [ ] Rancang model hubungan pemain, divisi, team, starter/cadangan mengikuti data final. Pemain boleh terdaftar di beberapa divisi kompetitif sekaligus.
+- [ ] Rancang struktur extensible untuk game lain: pisahkan game, mode/divisi kompetitif, team, dan penempatan pemain. Role, kendaraan, squad, serta aturan kapasitas harus dapat mengikuti game/mode; jangan menganggap setiap game memakai atribut Delta Force.
 - [ ] Rancang form staff tambah pemain satu per satu; validasi unik IGN/UID dan semua enum/status.
 - [ ] Rancang template Excel LX + petunjuk format/kolom wajib, nilai enum yang diterima, contoh satu baris, dan aturan foto/avatar.
 - [ ] Rancang alur upload → validasi server-side → preview dengan ringkasan + error per baris → konfirmasi → transaksi atomik.
 - [ ] Tolak seluruh import bila ada data invalid/duplikat; cegah file terlalu besar, MIME palsu, formula injection bila ekspor CSV/XLSX, dan penyalahgunaan upload.
 - [ ] Rancang admin membuat akun member terpisah dan menautkannya ke player profile. Cara login (username/email), akun staff yang sudah ada, dan mekanisme akses/password awal yang aman masih perlu diputuskan. Jangan simpan atau kirim kredensial di roster, chat, atau dokumen proyek.
 - [ ] Pertahankan login akun staff yang ada dan mencegah eskalasi hak akses.
-- [ ] Halaman roster publik memperlihatkan foto + nickname/IGN; tentukan foto default dan aturan visibilitas foto bersama user.
+- [ ] Halaman roster publik memperlihatkan nama/IGN dan foto anggota 21+ setelah persetujuan publikasi; jangan tampilkan kontak pribadi.
+- [ ] Jadwal availability publik hanya memuat informasi tingkat tim yang dibutuhkan untuk tantangan scrim; jangan tampilkan jadwal personal, lineup internal, lokasi privat, atau kontak pribadi.
 - [ ] Buat member dashboard minimal sesuai matriks akses yang disetujui; jangan tampilkan detail scrim privat.
 - [ ] Tambahkan test fitur untuk input satuan, import valid/invalid/duplikat/all-or-nothing, akun member, otorisasi per role, roster publik dan privasi.
 - [ ] Dokumentasikan perubahan dan hasil verifikasi fase.
@@ -142,13 +156,21 @@ Kategori kompetitif yang ada: **Detonation**, **Operation**, dan **Warfare**. Ko
 **Selesai bila:** calon member dapat mengajukan rekrutmen; staff memproses status; kandidat diterima tercatat sebagai trial tanpa akun/password default; promosi mengikuti persetujuan staff.
 
 ### Phase 4 — Operasi roster kompetitif & struktur formasi umum
-**Tujuan:** manajemen squad/divisi konsisten untuk kebutuhan Detonation, Operation, dan bentuk roster Warfare yang disetujui.
+**Tujuan:** manajemen roster, penempatan team, dan kapasitas kompetitif terstruktur untuk divisi Delta Force; siapkan dasar agar game lain dapat ditambahkan tanpa mengubah arti data Delta Force.
 - [ ] Implementasikan batas roster/divisi hanya setelah user mengonfirmasi apakah angka merupakan hard limit atau panduan.
 - [ ] Dukung lebih dari satu team per divisi jika dikonfirmasi; starter/cadangan per divisi.
-- [ ] Tentukan aturan satu pemain di beberapa divisi/team, transfer, swap, histori, dan konflik jadwal.
+- [ ] Tegakkan satu team aktif per pemain dalam divisi yang sama; izinkan keanggotaan di divisi/game berbeda.
+- [ ] Tentukan aturan transfer/swap dalam divisi, histori penempatan, dan konflik jadwal.
 - [ ] Tambahkan aksi transfer/swap dengan validasi kapasitas dan konfirmasi sebelum perubahan; jangan memindahkan semua anggota lewat aksi ambigu.
 - [ ] Tampilkan roster publik sesuai kebijakan foto/nickname; jangan bocorkan data login/kontak privat.
 - [ ] Test kapasitas penuh, transfer, swap, cadangan dan rollback.
+
+### Perencanaan penambahan game (setelah kebutuhan Delta Force stabil)
+- [ ] Catat game sebagai data terpisah dari mode/divisi kompetitif. Delta Force menjadi game pertama; Warfare, Detonation, dan Operation/OPS adalah mode/divisi di bawahnya.
+- [ ] Tiap game/mode dapat mendefinisikan role dan atribut khususnya sendiri; atribut vehicle dan squad WF tidak diwajibkan bagi game lain.
+- [ ] Team dan roster membership dikaitkan ke game + mode/divisi agar nama team yang sama di game lain tidak bentrok.
+- [ ] Sebelum menambah game, konfirmasi nama game/mode, role, struktur team, kapasitas, starter/cadangan, data profil, dan aturan akses/publication yang memang dibutuhkan.
+- [ ] Tambahkan game baru hanya saat user memanggil fase tersebut; jangan membangun abstraksi kompleks atau mengisi data contoh lebih awal.
 
 **Selesai bila:** struktur umum sesuai aturan final, tidak melebihi kapasitas yang disepakati, dan perubahan roster dapat dilacak.
 
@@ -193,12 +215,34 @@ Kategori kompetitif yang ada: **Detonation**, **Operation**, dan **Warfare**. Ko
 - [ ] Aturan kapasitas roster: hard limit vs target, serta divisi/team yang bisa berbagi pemain.
 - [ ] Makna final struktur Warfare, reserve, transfer/swap.
 - [ ] Skala foto/avatar, unggah lokal vs URL, persetujuan tampil publik.
+- [ ] Ladies: tentukan apakah kategori/label Ladies ditampilkan publik atau hanya untuk pengelolaan internal; definisikan alur VC verifikasi oleh admin perempuan, siapa yang berwenang melihat status, cara pencatatan minimum, dan mekanisme keberatan/perubahan status.
+- [x] User menyatakan verifikasi Ladies akan memakai formulir persetujuan resmi bertanda tangan digital. Catat persetujuan dan status verifikasi dengan akses terbatas; rekaman VC atau penyimpanan dokumen/foto sensitif bukan default.
+- [ ] Tetapkan pemeriksaan batas usia 18+ untuk penerimaan anggota tanpa mengumpulkan/menampilkan data usia lebih dari yang diperlukan.
 - [ ] Rotasi kredensial yang pernah berada dalam riwayat `.env`.
 - [x] User mengonfirmasi TBX adalah Luxury Elite sebelum berganti nama.
 - [x] Arahan konten landing: siapkan blok legacy orisinal “TBX → Luxury Elite”; belum implementasi karena coding ditunda.
 - [ ] Konfirmasi detail klaim prestasi (event/tanggal/tim/placement) sebelum publikasi; halaman lama bukan verifikasi independen.
 - [ ] Konfirmasi aset sertifikat/foto yang akan dipakai.
 - [ ] Jangan menyalin otomatis roster pemain TBX; gunakan roster LX terkini yang sudah dikonfirmasi.
+- [ ] Gunakan `BRAINSTORM_TBX_TO_LX.md` untuk kandidat konten legacy/landing. Semua publikasi menunggu review user; identitas/foto pemain hanya dengan persetujuan yang sesuai.
+- [x] User menyatakan TBX adalah LX sebelum rebranding; pencapaian periode TBX boleh dipertimbangkan untuk sejarah LX.
+- [x] Bagian landing yang disetujui sebagai wajib: logo, hero/copy, Roster, Upcoming Event, Sponsor, Prestasi.
+- [x] CTA Rekrutmen: saat opreq open, tombol menuju form; saat tutup, nonaktif bertuliskan “Coming Soon”. Cara staff mengatur status dibahas pada desain fase rekrutmen.
+- [x] Halaman anggota bernama “Roster” dengan kategori: Management, Warfare, Detonation, Operation, Casual, dan All Members. Management berisi pengurus/jabatan; All Members mencakup semuanya termasuk pengurus. Pemain boleh muncul pada beberapa divisi kompetitif.
+- [x] Roster publik sederhana berupa nama/IGN; foto/detail pribadi tidak wajib dan mengikuti persetujuan publikasi.
+- [x] Menurut kebijakan komunitas yang disampaikan user, anggota wajib berusia 18+; user menyebut anggota saat ini berusia 21+. Ini pernyataan user, bukan hasil verifikasi independen atau data usia untuk ditampilkan di roster.
+- [x] Data Ladies adalah penanda internal untuk memilah anggota, bukan syarat/larangan mengikuti competitive. Anggota Ladies dapat berstatus casual atau competitive; penerimaan ke competitive berdasarkan kemampuan dan aturan roster yang sama.
+- [x] Divisi competitive khusus Ladies mungkin diperlukan di masa depan, tetapi belum ditetapkan atau dibuat. Bahas dan setujui sebagai fase terpisah jika ada kebutuhan.
+- [x] User mengusulkan verifikasi melalui video call oleh admin perempuan untuk mencegah penyamaran identitas; formulir persetujuan resmi bertanda tangan digital akan digunakan. Detail akses, pencatatan minimum, retensi dan mekanisme perubahan status masih perlu dirancang sebelum implementasi.
+- [x] Struktur Roster yang disetujui: Management (pengurus dengan jabatan seperti Founder), Warfare, Detonation, Operation, Casual, dan All Members. Jabatan hanya untuk pengurus; anggota divisi lain tampil tanpa jabatan.
+- [x] Keanggotaan divisi kompetitif boleh tumpang tindih; All Members memuat semua orang satu kali, termasuk pengurus.
+- [x] Anggota umum memiliki status Aktif/Nonaktif; Nonaktif berarti sudah keluar dari LX. Status competitive On/Off terpisah.
+- [x] Jika competitive On, pemain dapat memilih beberapa divisi Deto/WF/OPS; tiap penempatan memiliki team dan status utama/cadangan, dengan squad khusus Warfare.
+- [x] Dalam divisi/mode yang sama, satu pemain hanya boleh ditempatkan di satu team pada satu waktu; lintas divisi boleh.
+- [x] Game saat ini adalah Delta Force. Data profil yang disebut: UID, provinsi/kota, role utama, role sekunder jamak, Vehicle User dan spesialisasi kendaraan jamak jika aktif. Data ini internal, tidak untuk roster publik.
+- [x] Game lain direncanakan terpisah dengan mode, role, atribut, team, dan kapasitas yang sesuai game tersebut.
+- [x] DFNC Season 2 Mobile Warfare ditambahkan sebagai kandidat rekam jejak. Sumber mencatat LX di Group D; klaim publik harus beratribusi dan tidak boleh menyebut lolos playoff/juara.
+- [ ] Konfirmasi detail prestasi TBX dan bukti/aset sebelum publikasi.
 
 ---
 
