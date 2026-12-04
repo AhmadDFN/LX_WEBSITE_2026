@@ -70,19 +70,55 @@
             }
         }
 
-        /* Efek mengapung halus untuk hero image */
-        .float-anim {
-            animation: floating 6s ease-in-out infinite;
+        /* Gold particle reveal hanya untuk logo utama hero. */
+        .lx-particle-reveal {
+            position: relative;
+            isolation: isolate;
+            animation: lx-logo-reveal 1.25s cubic-bezier(.16, 1, .3, 1) both;
         }
 
-        @keyframes floating {
-            0%,
-            100% {
-                transform: translateY(0px);
-            }
-            50% {
-                transform: translateY(-20px);
-            }
+        .lx-particle-reveal::before,
+        .lx-particle-reveal::after {
+            content: "";
+            position: absolute;
+            inset: 8%;
+            z-index: -1;
+            pointer-events: none;
+            background-image:
+                radial-gradient(circle, #fff1bb 0 1px, transparent 1.8px),
+                radial-gradient(circle, #c9a24b 0 1.4px, transparent 2px),
+                radial-gradient(circle, #f6e3a8 0 1px, transparent 1.8px);
+            background-size: 37px 41px, 53px 47px, 67px 59px;
+            background-position: 0 0, 18px 23px, 39px 11px;
+            opacity: 0;
+            -webkit-mask: var(--lx-logo-mask) center / contain no-repeat;
+            mask: var(--lx-logo-mask) center / contain no-repeat;
+            animation: lx-particles-gather 1.4s cubic-bezier(.16, 1, .3, 1) both;
+        }
+
+        .lx-particle-reveal::after {
+            filter: blur(4px);
+            transform: scale(1.08);
+            animation-delay: .08s;
+        }
+
+        @keyframes lx-logo-reveal {
+            0% { opacity: 0; filter: brightness(2.2) blur(8px); transform: scale(.9); }
+            68% { opacity: 1; filter: brightness(1.5) blur(0); transform: scale(1.025); }
+            100% { opacity: 1; filter: none; transform: scale(1); }
+        }
+
+        @keyframes lx-particles-gather {
+            0% { opacity: 0; background-position: 0 30px, 18px -25px, 39px 22px; }
+            24% { opacity: .95; }
+            72% { opacity: .7; background-position: 18px 0, 3px 4px, 21px 8px; }
+            100% { opacity: 0; background-position: 18px 0, 3px 4px, 21px 8px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .lx-particle-reveal { animation: none; filter: none; transform: none; }
+            .lx-particle-reveal::before,
+            .lx-particle-reveal::after { display: none; animation: none; }
         }
 
         @keyframes fadeInUp {

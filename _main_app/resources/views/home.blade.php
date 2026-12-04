@@ -23,11 +23,11 @@
                     alt="LX Logo Background"
                     class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[90%] opacity-10 blur-[8px] z-0 pointer-events-none select-none"
                 />
-                <div class="float-anim z-10">
+                <div class="lx-particle-reveal z-10" id="lx-logo-reveal" style="--lx-logo-mask: url('{{ asset('images/logo-lx.png') }}')">
                     <img
                         src="{{ asset('images/logo-lx.png') }}"
                         alt="LX Main Visual"
-                        class="max-h-[500px] md:max-h-[600px] object-contain drop-shadow-[0_0_50px_rgba(6,182,212,0.3)] transition-transform duration-500 hover:scale-105"
+                        class="max-h-[500px] md:max-h-[600px] object-contain drop-shadow-[0_0_50px_rgba(6,182,212,0.3)]"
                     />
                 </div>
             </div>
