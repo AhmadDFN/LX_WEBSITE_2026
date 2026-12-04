@@ -279,7 +279,9 @@
             const logo = document.getElementById('lx-navbar-logo');
             const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
             let finished = false;
+            let finishTimer;
             const finish = () => {
+                clearTimeout(finishTimer);
                 if (finished) return;
                 finished = true;
                 root.classList.remove('lx-intro-pending');
@@ -307,7 +309,7 @@
                     { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
                     { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(${scale})`, opacity: .92 }
                 ], { duration: 850, easing: 'cubic-bezier(.23, 1, .32, 1)', fill: 'forwards' });
-                setTimeout(finish, 850);
+                finishTimer = setTimeout(finish, 850);
             };
             setTimeout(() => {
                 if (finished) return;
