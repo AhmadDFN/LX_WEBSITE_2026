@@ -123,6 +123,15 @@
         }
         @endif
 
+        @keyframes lx-logo-breathe {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .lx-logo-breathe { animation: lx-logo-breathe 5s ease-in-out infinite; }
+        @media (prefers-reduced-motion: reduce) {
+            .lx-logo-breathe { animation: none; }
+        }
+
         @keyframes fadeInUp {
             from {
                 opacity: 0;

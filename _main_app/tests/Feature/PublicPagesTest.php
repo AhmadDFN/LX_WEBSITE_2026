@@ -38,7 +38,9 @@ class PublicPagesTest extends TestCase
             ->assertSee('aria-modal="true"', false)
             ->assertSee('aria-hidden="true"', false)
             ->assertSee('keydown', false)
-            ->assertSee('visualViewport', false);
+            ->assertSee('visualViewport', false)
+            ->assertSee('lx-logo-breathe', false)
+            ->assertSee('prefers-reduced-motion: reduce', false);
 
         $this->get('/roster')
             ->assertStatus(200)
