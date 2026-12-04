@@ -35,7 +35,7 @@ class PublicPagesTest extends TestCase
             ->assertSee('PENGURUS', false)
             ->assertSee('IronFist`lx', false)
             ->assertSee('Ravenix`lx', false)
-            ->assertSee('iRzelll`lx', false)
+            ->assertSee('iRzell`lx', false)
             ->assertSee('/images/Pengurus/Iron Fist.png', false)
             ->assertSee('ELITE E-SPORT', false)
             ->assertSee('TBX', false)
