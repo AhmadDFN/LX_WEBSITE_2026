@@ -72,6 +72,7 @@
 
         @if (request()->routeIs('home'))
         .lx-intro-pending body { overflow: hidden; }
+        .lx-intro-pending body > :not(#lx-intro) { pointer-events: none; }
         #lx-intro { display: none; }
         .lx-intro-pending #lx-intro { display: grid; }
         .lx-intro-pending .lx-intro-destination { visibility: hidden; }
@@ -277,6 +278,14 @@
             const mark = document.getElementById('lx-intro-mark');
             const skip = document.getElementById('lx-intro-skip');
             const logo = document.getElementById('lx-navbar-logo');
+            const background = [...document.body.children].filter(element => element !== overlay);
+            const priorInert = background.map(element => element.inert);
+            let resizeFrame;
+            let handoffAnimation;
+            let handoffTimer;
+            let scheduleHandoff = () => {};
+            const restoreBackground = () => background.forEach((element, index) => { element.inert = priorInert[index]; });
+            background.forEach(element => { element.inert = true; });
             const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
             let finished = false;
             let finishTimer;
@@ -284,6 +293,12 @@
                 clearTimeout(finishTimer);
                 if (finished) return;
                 finished = true;
+                clearTimeout(handoffTimer);
+                cancelAnimationFrame(resizeFrame);
+                handoffAnimation?.cancel();
+                window.removeEventListener('resize', scheduleHandoff);
+                window.visualViewport?.removeEventListener('resize', scheduleHandoff);
+                restoreBackground();
                 root.classList.remove('lx-intro-pending');
                 overlay.classList.add('is-leaving');
                 try { sessionStorage.setItem('lx-intro-seen', '1'); } catch {}
@@ -301,20 +316,42 @@
                 const dx = to.left + to.width / 2 - (from.left + from.width / 2);
                 const dy = to.top + to.height / 2 - (from.top + from.height / 2);
                 const scale = Math.min(to.width / from.width, to.height / from.height);
-                const anchorX = from.width / 2;
-                const anchorY = from.height / 2;
-                mark.style.transformOrigin = `${anchorX}px ${anchorY}px`;
                 overlay.classList.add('is-handing-off');
-                mark.animate([
+                handoffAnimation?.cancel();
+                handoffAnimation = mark.animate([
                     { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
                     { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(${scale})`, opacity: .92 }
                 ], { duration: 850, easing: 'cubic-bezier(.23, 1, .32, 1)', fill: 'forwards' });
+                clearTimeout(finishTimer);
                 finishTimer = setTimeout(finish, 850);
             };
-            setTimeout(() => {
+            scheduleHandoff = () => {
+                if (finished || !handoffStarted) return;
+                cancelAnimationFrame(resizeFrame);
+                resizeFrame = requestAnimationFrame(handoff);
+            };
+            document.addEventListener('keydown', event => {
                 if (finished) return;
-                if (document.fonts?.ready) document.fonts.ready.then(handoff, handoff);
-                else handoff();
+                if (event.key === 'Escape') {
+                    event.preventDefault();
+                    finish();
+                    return;
+                }
+                if (event.key !== 'Tab') return;
+                event.preventDefault();
+                skip.focus({ preventScroll: true });
+            });
+            let handoffStarted = false;
+            window.addEventListener('resize', scheduleHandoff);
+            window.visualViewport?.addEventListener('resize', scheduleHandoff);
+            const startHandoff = () => {
+                if (finished || handoffStarted) return;
+                handoffStarted = true;
+                handoff();
+            };
+            handoffTimer = setTimeout(() => {
+                if (document.fonts?.ready) document.fonts.ready.then(startHandoff, startHandoff);
+                else startHandoff();
             }, 1300);
         })();
     </script>

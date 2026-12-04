@@ -34,7 +34,11 @@ class PublicPagesTest extends TestCase
             ->assertStatus(200)
             ->assertSee('id="lx-intro"', false)
             ->assertSee('id="lx-intro-skip"', false)
-            ->assertSee('aria-label="Skip intro animation"', false);
+            ->assertSee('aria-label="Skip intro animation"', false)
+            ->assertSee('aria-modal="true"', false)
+            ->assertSee('aria-hidden="true"', false)
+            ->assertSee('keydown', false)
+            ->assertSee('visualViewport', false);
 
         $this->get('/roster')
             ->assertStatus(200)
