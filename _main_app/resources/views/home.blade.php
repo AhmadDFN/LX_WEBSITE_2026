@@ -35,11 +35,11 @@
             <div class="w-full md:w-1/2 flex flex-col items-start space-y-6 mt-10 md:mt-0">
                 <div>
                     <h2 class="text-cyan-400 font-mono tracking-[0.5em] text-sm md:text-base mb-2 uppercase">
-                        // Tactical Delta Force
+                        DELTA FORCE <span aria-hidden="true">•</span> LUXURY ELITE
                     </h2>
                     <h1 class="text-4xl sm:text-5xl md:text-5xl lg:text-6xl xl:text-8xl font-black leading-none tracking-tighter break-words text-white">
-                        WELCOME TO <br />
-                        <span class="gold-shimmer italic">LUXURY ELITE</span>
+                        <span class="gold-shimmer italic">Precision is Our Luxury.</span><br />
+                        With Luxury Elite, We Rise.
                     </h1>
                 </div>
 

@@ -40,7 +40,13 @@ class PublicPagesTest extends TestCase
             ->assertSee('keydown', false)
             ->assertSee('visualViewport', false)
             ->assertSee('lx-logo-breathe', false)
-            ->assertSee('prefers-reduced-motion: reduce', false);
+            ->assertSee('lx-intro-breathe', false)
+            ->assertSee('prefers-reduced-motion: reduce', false)
+            ->assertDontSee('lx-intro-seen', false)
+            ->assertDontSee('animation: none !important', false)
+            ->assertSee('Precision is Our Luxury.', false)
+            ->assertSee('With Luxury Elite, We Rise.', false)
+            ->assertSee('DELTA FORCE', false);
 
         $this->get('/roster')
             ->assertStatus(200)

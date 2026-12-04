@@ -117,9 +117,17 @@
             font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; cursor: pointer;
         }
         #lx-intro-skip:focus-visible { outline: 2px solid #f6e3a8; outline-offset: 3px; }
+        @keyframes lx-intro-breathe {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, calc(-50% - 8px)) scale(1.015); }
+        }
+        #lx-intro:not(.is-handing-off) #lx-intro-mark {
+            animation: lx-intro-breathe 2.8s ease-in-out infinite;
+        }
+        #lx-intro.is-handing-off #lx-intro-mark { animation: none; }
         @media (prefers-reduced-motion: reduce) {
-            .lx-intro-pending body { overflow: auto; }
-            #lx-intro, #lx-intro-mark, #lx-intro-mark::after { animation: none !important; transition: none !important; }
+            .lx-intro-pending body { overflow: hidden; }
+            #lx-intro, #lx-intro-mark, #lx-intro-mark::after { transition: none !important; }
         }
         @endif
 
@@ -310,12 +318,9 @@
                 restoreBackground();
                 root.classList.remove('lx-intro-pending');
                 overlay.classList.add('is-leaving');
-                try { sessionStorage.setItem('lx-intro-seen', '1'); } catch {}
                 setTimeout(() => overlay.remove(), 400);
             };
-            let seen = false;
-            try { seen = sessionStorage.getItem('lx-intro-seen') === '1'; } catch {}
-            if (seen || reduce || !logo) { finish(); return; }
+            if (!logo) { finish(); return; }
             skip.addEventListener('click', finish, { once: true });
             skip.focus({ preventScroll: true });
             const handoff = () => {
